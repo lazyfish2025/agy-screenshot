@@ -8,6 +8,23 @@
 
 ---
 
+## 效果预览
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./docs/images/01-capture-toolbar.png" alt="类 QQ 原生截图遮罩与标注工具栏" /><br />
+      <sub><b>原生截图与全套标注工具</b>：智能窗口吸附、实时放大镜取色、马赛克打码、经典箭头、序号标号与贴图</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/images/02-dock-and-panel.png" alt="对话框下侧停靠按钮与侧边栏面板" /><br />
+      <sub><b>对话框集成与 MCP App 面板</b>：截完自动粘贴入框（不发送）、隐藏窗口截图与历史画廊管理</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 核心特性
 
 * **对话框下侧悬浮截图按钮（`⋮⋮ ✂ 截图 | ▾`）**
