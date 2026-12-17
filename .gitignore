@@ -1,0 +1,11 @@
+node_modules/
+bin/
+dist/
+data/
+captures/
+*.exe
+*.pdb
+*.pid
+*.log
+.DS_Store
+Thumbs.db

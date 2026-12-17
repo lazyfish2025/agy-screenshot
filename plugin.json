@@ -1,0 +1,18 @@
+{
+  "name": "agy-screenshot",
+  "displayName": "反重力截图助手",
+  "version": "1.0.0",
+  "author": {
+    "name": "lazyfish2025",
+    "url": "https://github.com/lazyfish2025"
+  },
+  "homepage": "https://github.com/lazyfish2025/agy-screenshot",
+  "repository": "https://github.com/lazyfish2025/agy-screenshot",
+  "description": "为 Google Antigravity 增加原生桌面截图能力：支持对话框下侧悬浮截图按钮、截完自动放入输入框不发送、隐藏窗口截图、Ctrl+Alt+A 全局快捷键、智能窗口吸附、放大镜取色、矩形/椭圆/箭头/画笔/荧光笔/马赛克/文字/序号标注、撤销重做与置顶贴图到桌面。",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开反重力截图助手面板，查看历史截图和快捷键设置",
+    "立即帮我截图，截完后分析图里的内容",
+    "隐藏窗口截图"
+  ]
+}

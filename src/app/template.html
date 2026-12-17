@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>反重力截图助手</title>
+  <style>
+    :root {
+      --bg-1: var(--color-background-primary, #12141a);
+      --bg-2: var(--color-background-secondary, #1a1d26);
+      --bg-3: var(--color-background-tertiary, #242836);
+      --fg-1: var(--color-text-primary, #eef2f8);
+      --fg-2: var(--color-text-secondary, #a2acc0);
+      --fg-3: var(--color-text-tertiary, #6e788e);
+      --bd-1: var(--color-border-primary, rgba(255, 255, 255, 0.1));
+      --accent: #1ea7ff;
+      --accent-hover: #3bb4ff;
+      --ok: #34c759;
+      --danger: #ff4d4f;
+      --font: var(--font-sans, "Microsoft YaHei UI", system-ui, -apple-system, sans-serif);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-1);
+      color: var(--fg-1);
+      font-family: var(--font);
+      font-size: 13px;
+      line-height: 1.45;
+      padding: 14px;
+      user-select: none;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1ea7ff, #5468ff);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 3px 10px rgba(30, 167, 255, 0.25);
+    }
+    .brand-title { font-size: 15px; font-weight: 600; }
+    .brand-sub { font-size: 11px; color: var(--fg-2); }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: var(--bg-2);
+      border: 1px solid var(--bd-1);
+      color: var(--fg-2);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--fg-3);
+    }
+    .dot.on { background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--bd-1);
+      background: var(--bg-2);
+      color: var(--fg-1);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--bg-3);
+      border-color: rgba(30, 167, 255, 0.45);
+    }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+    .btn-primary {
+      background: linear-gradient(135deg, #1ea7ff, #3688ff);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(30, 167, 255, 0.28);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #35b2ff, #4c96ff);
+      border-color: transparent;
+    }
+    .kbd {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      font-family: Consolas, monospace;
+    }
+
+    .card {
+      background: var(--bg-2);
+      border: 1px solid var(--bd-1);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+    .card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fg-2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .toggle input { accent-color: var(--accent); cursor: pointer; }
+    .hotkey-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .chip {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-family: Consolas, monospace;
+      background: var(--bg-3);
+      border: 1px solid var(--bd-1);
+      color: var(--fg-2);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .chip:hover { color: var(--fg-1); border-color: var(--accent); }
+    .chip.active {
+      background: rgba(30, 167, 255, 0.18);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .custom-hotkey {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .custom-hotkey input {
+      flex: 1;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--bd-1);
+      background: var(--bg-1);
+      color: var(--fg-1);
+      font-family: Consolas, monospace;
+      font-size: 12px;
+    }
+    .tips {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--fg-3);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .mini-actions { display: flex; gap: 6px; }
+    .btn-mini {
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .shot-card {
+      background: var(--bg-2);
+      border: 1px solid var(--bd-1);
+      border-radius: 9px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.14s;
+    }
+    .shot-card:hover { border-color: rgba(30, 167, 255, 0.5); }
+    .shot-thumb-wrap {
+      height: 110px;
+      background: repeating-conic-gradient(rgba(128, 128, 128, 0.12) 0% 25%, transparent 0% 50%) 50% / 14px 14px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .shot-thumb {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .shot-meta {
+      padding: 6px 8px 4px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--fg-3);
+    }
+    .shot-btns {
+      padding: 4px 6px 7px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .shot-btn {
+      flex: 1;
+      min-width: 44px;
+      padding: 4px 5px;
+      border-radius: 5px;
+      border: 1px solid var(--bd-1);
+      background: var(--bg-3);
+      color: var(--fg-1);
+      font-size: 11px;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+    }
+    .shot-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .shot-btn.ask { background: rgba(30, 167, 255, 0.16); border-color: rgba(30, 167, 255, 0.35); color: #5ec2ff; }
+    .shot-btn.del { flex: 0 0 auto; min-width: 26px; }
+    .shot-btn.del:hover { border-color: var(--danger); color: var(--danger); }
+
+    .empty {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--fg-3);
+      background: var(--bg-2);
+      border: 1px dashed var(--bd-1);
+      border-radius: 10px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(20, 24, 34, 0.94);
+      border: 1px solid rgba(30, 167, 255, 0.45);
+      color: #eef6ff;
+      font-size: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div class="brand-icon">✂</div>
+      <div>
+        <div class="brand-title">反重力截图助手</div>
+        <div class="brand-sub">窗口吸附 · 标注马赛克 · 桌面贴图 · 直入输入框</div>
+      </div>
+    </div>
+    <div class="status-pill" id="daemonStatus">
+      <span class="dot" id="daemonDot"></span>
+      <span id="daemonLabel">检测中…</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="btnRegion">
+      ✂️ 区域截图 <span class="kbd" id="hotkeyBadge">Ctrl+Alt+A</span>
+    </button>
+    <button class="btn" id="btnHideRegion" title="先隐藏反重力窗口再截图，截完自动恢复">
+      🙈 隐藏窗口截图
+    </button>
+    <button class="btn" id="btnDelay">⏱️ 延时 3 秒</button>
+    <button class="btn" id="btnFull">🖥️ 全屏截图</button>
+  </div>
+
+  <div class="card">
+    <div class="card-row">
+      <span class="section-title">⌨️ 全局快捷键与截图选项</span>
+      <label class="toggle">
+        <input type="checkbox" id="chkDaemon" />
+        <span>开启全局快捷键</span>
+      </label>
+    </div>
+    <div class="card-row" style="margin-top: 8px;">
+      <label class="toggle">
+        <input type="checkbox" id="chkHideWindow" />
+        <span>🙈 截图时默认隐藏反重力窗口</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="chkAutoPaste" />
+        <span>📥 截完自动粘贴入框（不发送）</span>
+      </label>
+    </div>
+    <div class="card-row" style="margin-top: 6px;">
+      <label class="toggle">
+        <input type="checkbox" id="chkComposerBtn" />
+        <span>✂️ 在对话框下侧显示截图按钮（可拖拽微调位置）</span>
+      </label>
+    </div>
+    <div class="hotkey-chips" id="hotkeyChips"></div>
+    <div class="custom-hotkey">
+      <input type="text" id="inputHotkey" placeholder="自定义组合，如 Ctrl+Alt+A / Alt+Q / F1" />
+      <button class="btn btn-mini" id="btnApplyHotkey">应用</button>
+    </div>
+    <div class="tips">
+      <span>1-8 切换工具</span>
+      <span>C 复制色值</span>
+      <span>F3 贴图置顶</span>
+      <span>Ctrl+Z 撤销</span>
+      <span>双击 / Enter 完成并复制</span>
+    </div>
+  </div>
+
+  <div class="gallery-header">
+    <span class="section-title">🖼️ 最近截图 (<span id="shotCount">0</span>)</span>
+    <div class="mini-actions">
+      <button class="btn btn-mini" id="btnRefresh">🔄 刷新</button>
+      <button class="btn btn-mini" id="btnFolder">📂 打开目录</button>
+    </div>
+  </div>
+
+  <div id="galleryWrap"></div>
+  <div class="toast" id="toast"></div>
+
+  <!-- INLINE_SCRIPT -->
+</body>
+</html>
